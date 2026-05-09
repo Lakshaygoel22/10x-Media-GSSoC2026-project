@@ -3,47 +3,63 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>10X Media - ${pageTitle}</title>
-    <meta name="description" content="We Help Brands Scale Through Social Media.">
+    <title>10X Media - Growth Partners</title>
+    <meta name="description" content="We Help Brands Scale Through Social Media. Join 80+ businesses that grew faster with 10X Media.">
+    
+    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
             theme: {
                 extend: {
-                    colors: { primary: "#007BFF", dark: "#0A0A0A", secondary: "#111111" },
-                    backgroundImage: { "hero-gradient": "linear-gradient(to bottom, #000000, #111111)" }
+                    colors: {
+                        primary: "#007BFF",
+                        dark: "#0A0A0A",
+                        secondary: "#111111",
+                    },
+                    backgroundImage: {
+                        "hero-gradient": "linear-gradient(to bottom, #000000, #111111)",
+                    }
                 }
             }
         }
     </script>
+
+    <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Custom Styles -->
     <link rel="stylesheet" href="style.css">
 </head>
-<body class="bg-black text-white min-h-screen flex flex-col">
+<body class="bg-black text-white min-h-screen cursor-none">
+    
+    <!-- Custom Cursor -->
+    <div class="custom-cursor"></div>
+    <div class="custom-cursor-follower"></div>
+
     <!-- Navbar -->
     <nav class="fixed w-full z-50 bg-black/80 backdrop-blur-md border-b border-white/10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-16">
                 <div class="flex-shrink-0">
-                    <a href="index.html" class="block hover:opacity-80 transition-opacity">
-                        <div class="flex items-center text-[28px] font-extrabold tracking-tighter" style="font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;">
-                            <span class="text-white">10x</span><span class="text-gray-300">Media</span>
-                        </div>
+                    <a href="#" class="block">
+                        <img src="logo.png" alt="10X Media" class="h-10 w-auto">
                     </a>
                 </div>
+
                 <div class="hidden md:block">
                     <div class="ml-10 flex items-baseline space-x-8">
-                        <a href="index.html" class="text-gray-300 hover:text-primary px-3 py-2 rounded-md text-sm font-medium transition-colors">Home</a>
-                        <a href="about.html" class="text-gray-300 hover:text-primary px-3 py-2 rounded-md text-sm font-medium transition-colors">About</a>
-                        <a href="services.html" class="text-gray-300 hover:text-primary px-3 py-2 rounded-md text-sm font-medium transition-colors">Services</a>
-                        <a href="results.html" class="text-gray-300 hover:text-primary px-3 py-2 rounded-md text-sm font-medium transition-colors">Results</a>
-                        <a href="contact.html" class="text-gray-300 hover:text-primary px-3 py-2 rounded-md text-sm font-medium transition-colors">Contact</a>
-                        <a href="auth.html" class="text-gray-300 hover:text-primary px-3 py-2 rounded-md text-sm font-medium transition-colors">Login</a>
-                        <a href="contact.html#booking" class="bg-primary hover:bg-blue-600 text-white px-4 py-2 rounded-full text-sm font-medium transition-all shadow-[0_0_15px_rgba(0,123,255,0.5)]">
+                        <a href="#" class="text-gray-300 hover:text-primary px-3 py-2 rounded-md text-sm font-medium transition-colors">Home</a>
+                        <a href="#about" class="text-gray-300 hover:text-primary px-3 py-2 rounded-md text-sm font-medium transition-colors">About</a>
+                        <a href="#services" class="text-gray-300 hover:text-primary px-3 py-2 rounded-md text-sm font-medium transition-colors">Services</a>
+                        <a href="#results" class="text-gray-300 hover:text-primary px-3 py-2 rounded-md text-sm font-medium transition-colors">Results</a>
+                        <a href="#contact" class="text-gray-300 hover:text-primary px-3 py-2 rounded-md text-sm font-medium transition-colors">Contact</a>
+                        <a href="#booking" class="bg-primary hover:bg-blue-600 text-white px-4 py-2 rounded-full text-sm font-medium transition-all shadow-[0_0_15px_rgba(0,123,255,0.5)]">
                             Book Strategy Call
                         </a>
                     </div>
                 </div>
+
                 <div class="md:hidden">
                     <button id="mobile-menu-btn" class="text-gray-300 hover:text-white p-2">
                         <i data-lucide="menu" id="menu-icon"></i>
@@ -52,29 +68,434 @@
                 </div>
             </div>
         </div>
+
+        <!-- Mobile menu -->
         <div id="mobile-menu" class="hidden md:hidden">
             <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-black border-b border-white/10">
-                <a href="index.html" class="mobile-link text-gray-300 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Home</a>
-                <a href="about.html" class="mobile-link text-gray-300 hover:text-white block px-3 py-2 rounded-md text-base font-medium">About</a>
-                <a href="services.html" class="mobile-link text-gray-300 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Services</a>
-                <a href="results.html" class="mobile-link text-gray-300 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Results</a>
-                <a href="contact.html" class="mobile-link text-gray-300 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Contact</a>
-                <a href="auth.html" class="mobile-link text-gray-300 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Login</a>
+                <a href="#" class="mobile-link text-gray-300 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Home</a>
+                <a href="#about" class="mobile-link text-gray-300 hover:text-white block px-3 py-2 rounded-md text-base font-medium">About</a>
+                <a href="#services" class="mobile-link text-gray-300 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Services</a>
+                <a href="#results" class="mobile-link text-gray-300 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Results</a>
+                <a href="#contact" class="mobile-link text-gray-300 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Contact</a>
+                <a href="#booking" class="mobile-link block w-full text-center bg-primary text-white mt-4 px-4 py-3 rounded-md font-medium">
+                    Book Strategy Call
+                </a>
             </div>
         </div>
     </nav>
-    <main class="flex-grow pt-16">
 
-    </main>
+    <!-- Hero -->
+    <section class="relative min-h-screen flex items-center justify-center overflow-hidden bg-hero-gradient pt-16">
+        <div class="absolute inset-0 w-full h-full bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-blue-900/20 via-black to-black opacity-50"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center animate-fade-in-up">
+            <span class="inline-block py-1 px-3 rounded-full bg-white/5 border border-white/10 text-primary text-sm font-semibold mb-6 backdrop-blur-sm">
+                🚀 Trusted by 80+ clients worldwide
+            </span>
+
+            <h1 class="text-5xl md:text-7xl font-bold tracking-tight text-white mb-6">
+                We Help Brands Scale Through <br class="hidden md:block" />
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-blue-400">
+                    Social Media
+                </span>
+            </h1>
+
+            <p class="mt-4 text-xl text-gray-400 max-w-2xl mx-auto mb-10">
+                Join 80+ businesses that grew faster with 10X Media. Data-backed strategies, creative execution, and guaranteed results.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="https://calendly.com/lakshaytrw24/ai-booking-demo" target="_blank" class="w-full sm:w-auto px-8 py-4 bg-primary hover:bg-blue-600 text-white rounded-full font-semibold transition-all shadow-[0_0_20px_rgba(0,123,255,0.4)] flex items-center justify-center gap-2 group">
+                    Book a Free Strategy Call
+                    <i data-lucide="arrow-right" class="group-hover:translate-x-1 transition-transform w-5 h-5"></i>
+                </a>
+
+                <a href="#results" class="w-full sm:w-auto px-8 py-4 bg-white/5 hover:bg-white/10 border border-white/10 text-white rounded-full font-semibold transition-all backdrop-blur-sm">
+                    View Our Work
+                </a>
+            </div>
+        </div>
+
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 text-gray-500 animate-bounce">
+            <i data-lucide="chevron-down" class="w-8 h-8"></i>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="py-24 bg-dark relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-1/3 h-full bg-primary/5 blur-[120px] rounded-full"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div class="animate-on-scroll fade-in-left">
+                    <h2 class="text-3xl md:text-5xl font-bold text-white mb-6 leading-tight">
+                        We’re Not Just a Marketing Agency — We’re Your <span class="text-primary">Growth Partners.</span>
+                    </h2>
+                    <p class="text-gray-400 text-lg mb-6">
+                        Founded by Lakshay Goel, 10X Media is a modern performance-driven agency. We don't just post content; we build systems that drive revenue.
+                    </p>
+                    <p class="text-gray-400 text-lg mb-8">
+                        We combine data-backed strategy with creative execution to ensure your brand stands out in a crowded digital landscape.
+                    </p>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <!-- Stats 1 -->
+                    <div class="bg-white/5 border border-white/10 p-8 rounded-2xl hover:border-primary/50 transition-colors animate-on-scroll fade-in-up" style="transition-delay: 0s">
+                        <i data-lucide="users" class="text-primary mb-4 w-8 h-8"></i>
+                        <h3 class="text-4xl font-bold text-white mb-2"><span class="counter" data-target="80">0</span>+</h3>
+                        <p class="text-gray-400">Happy Clients</p>
+                    </div>
+                    <!-- Stats 2 -->
+                    <div class="bg-white/5 border border-white/10 p-8 rounded-2xl hover:border-primary/50 transition-colors animate-on-scroll fade-in-up" style="transition-delay: 0.1s">
+                        <i data-lucide="award" class="text-primary mb-4 w-8 h-8"></i>
+                        <h3 class="text-4xl font-bold text-white mb-2"><span class="counter" data-target="120">0</span>+</h3>
+                        <p class="text-gray-400">Successful Campaigns</p>
+                    </div>
+                    <!-- Stats 3 -->
+                    <div class="sm:col-span-2 bg-white/5 border border-white/10 p-8 rounded-2xl hover:border-primary/50 transition-colors animate-on-scroll fade-in-up" style="transition-delay: 0.2s">
+                        <i data-lucide="trending-up" class="text-primary mb-4 w-8 h-8"></i>
+                        <h3 class="text-4xl font-bold text-white mb-2"><span class="counter" data-target="250">0</span>%</h3>
+                        <p class="text-gray-400">Average Growth</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="py-24 bg-black">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 animate-on-scroll fade-in-up">
+                <h2 class="text-4xl md:text-5xl font-bold text-white mb-4">What We Do</h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">
+                    Comprehensive digital solutions tailored for exponential growth.
+                </p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-16">
+                <!-- Service 1 -->
+                <div class="p-8 rounded-2xl bg-secondary border border-white/5 hover:border-primary transition-all duration-300 group relative overflow-hidden animate-on-scroll fade-in-up" style="transition-delay: 0s">
+                    <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-6 group-hover:bg-primary text-primary group-hover:text-white transition-colors">
+                        <i data-lucide="share-2" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Social Media Management</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Full-service management including content creation, scheduling, and community engagement.</p>
+                </div>
+                <!-- Service 2 -->
+                <div class="p-8 rounded-2xl bg-secondary border border-white/5 hover:border-primary transition-all duration-300 group relative overflow-hidden animate-on-scroll fade-in-up" style="transition-delay: 0.1s">
+                    <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-6 group-hover:bg-primary text-primary group-hover:text-white transition-colors">
+                        <i data-lucide="bar-chart-2" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Paid Ad Campaigns</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">High-ROI ad campaigns on Facebook, Instagram, and LinkedIn to drive targeted traffic.</p>
+                </div>
+                <!-- Service 3 -->
+                <div class="p-8 rounded-2xl bg-secondary border border-white/5 hover:border-primary transition-all duration-300 group relative overflow-hidden animate-on-scroll fade-in-up" style="transition-delay: 0.2s">
+                    <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-6 group-hover:bg-primary text-primary group-hover:text-white transition-colors">
+                        <i data-lucide="pen-tool" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Branding & Design</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Visual identity that speaks to your audience. Logos, guidelines, and assets.</p>
+                </div>
+                <!-- Service 4 -->
+                <div class="p-8 rounded-2xl bg-secondary border border-white/5 hover:border-primary transition-all duration-300 group relative overflow-hidden animate-on-scroll fade-in-up" style="transition-delay: 0.3s">
+                    <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-6 group-hover:bg-primary text-primary group-hover:text-white transition-colors">
+                        <i data-lucide="bot" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">AI-Powered Automation</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Leverage AI to automate workflows, lead gen, and customer interactions.</p>
+                </div>
+            </div>
+            <div class="text-center">
+                <a href="https://calendly.com/lakshaytrw24/ai-booking-demo" target="_blank" class="inline-flex items-center gap-2 text-primary hover:text-white transition-colors font-semibold">
+                    Get a Custom Strategy <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Results -->
+    <section id="results" class="py-24 bg-dark">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-16 animate-on-scroll fade-in-up">
+                <h2 class="text-4xl md:text-5xl font-bold text-white mb-6">Results That Speak</h2>
+                <p class="text-gray-400 text-lg">Don't just take our word for it. See the impact we've made.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Case 1 -->
+                <div class="relative group overflow-hidden rounded-3xl animate-on-scroll fade-in-up" style="transition-delay: 0s">
+                    <div class="absolute inset-0 bg-gradient-to-br from-blue-500 to-cyan-500 opacity-10 group-hover:opacity-20 transition-opacity"></div>
+                    <div class="relative p-8 h-full flex flex-col justify-between border border-white/5 hover:border-white/20 transition-colors bg-white/5">
+                        <div>
+                            <h3 class="text-sm font-semibold text-gray-400 mb-2 uppercase tracking-wider">TechFlow Inc.</h3>
+                            <div class="text-3xl font-bold text-white mb-4 leading-tight">320% Increase in Engagement</div>
+                            <p class="text-gray-300">Complete social media revamp leading to record community growth in 3 months.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Case 2 -->
+                <div class="relative group overflow-hidden rounded-3xl animate-on-scroll fade-in-up" style="transition-delay: 0.2s">
+                    <div class="absolute inset-0 bg-gradient-to-br from-purple-500 to-pink-500 opacity-10 group-hover:opacity-20 transition-opacity"></div>
+                    <div class="relative p-8 h-full flex flex-col justify-between border border-white/5 hover:border-white/20 transition-colors bg-white/5">
+                        <div>
+                            <h3 class="text-sm font-semibold text-gray-400 mb-2 uppercase tracking-wider">UrbanStyle</h3>
+                            <div class="text-3xl font-bold text-white mb-4 leading-tight">4.5x ROAS on Paid Ads</div>
+                            <p class="text-gray-300">Targeted Instagram ad campaigns that scaled e-commerce sales significantly.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Case 3 -->
+                <div class="relative group overflow-hidden rounded-3xl animate-on-scroll fade-in-up" style="transition-delay: 0.4s">
+                    <div class="absolute inset-0 bg-gradient-to-br from-amber-400 to-orange-500 opacity-10 group-hover:opacity-20 transition-opacity"></div>
+                    <div class="relative p-8 h-full flex flex-col justify-between border border-white/5 hover:border-white/20 transition-colors bg-white/5">
+                        <div>
+                            <h3 class="text-sm font-semibold text-gray-400 mb-2 uppercase tracking-wider">FinWise</h3>
+                            <div class="text-3xl font-bold text-white mb-4 leading-tight">10k+ Leads Generated</div>
+                            <p class="text-gray-300">AI-driven lead generation funnel setup for a fintech consulting firm.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-24 bg-black">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-white mb-4">What Our Clients Say</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="bg-secondary p-8 rounded-2xl border border-white/5 hover:border-primary/50 transition-colors animate-on-scroll fade-in-up">
+                    <div class="flex gap-1 mb-4 text-primary">
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                    </div>
+                    <p class="text-gray-300 mb-6 italic">"10X Media transformed our online presence. The team is professional, creative, and data-driven."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 rounded-full bg-gray-700"></div>
+                        <div>
+                            <h4 class="text-white font-semibold text-sm">Alex Johnson</h4>
+                            <p class="text-gray-500 text-xs">CEO, TechStart</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Testimonial 2 -->
+                <div class="bg-secondary p-8 rounded-2xl border border-white/5 hover:border-primary/50 transition-colors animate-on-scroll fade-in-up" style="transition-delay: 0.1s">
+                    <div class="flex gap-1 mb-4 text-primary">
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                    </div>
+                    <p class="text-gray-300 mb-6 italic">"The best agency we've worked with. Our sales doubled within 6 months of starting the partnership."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 rounded-full bg-gray-700"></div>
+                        <div>
+                            <h4 class="text-white font-semibold text-sm">Sarah Williams</h4>
+                            <p class="text-gray-500 text-xs">Marketing Director, LuxeFashion</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Testimonial 3 -->
+                <div class="bg-secondary p-8 rounded-2xl border border-white/5 hover:border-primary/50 transition-colors animate-on-scroll fade-in-up" style="transition-delay: 0.2s">
+                    <div class="flex gap-1 mb-4 text-primary">
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                    </div>
+                    <p class="text-gray-300 mb-6 italic">"Incredible results. Their AI automation strategies saved us countless hours and improved lead quality."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 rounded-full bg-gray-700"></div>
+                        <div>
+                            <h4 class="text-white font-semibold text-sm">Michael Chen</h4>
+                            <p class="text-gray-500 text-xs">Founder, GrowthHacks</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking -->
+    <section id="booking" class="py-24 bg-dark">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="bg-secondary p-8 rounded-3xl border border-white/10 shadow-2xl shadow-primary/10 animate-on-scroll fade-in-up">
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Book Your Free Strategy Call</h2>
+                <p class="text-gray-400 mb-8 max-w-xl mx-auto">
+                    Pick a time that fits your schedule — let’s talk growth.
+                </p>
+
+                <div class="relative w-full h-[700px] bg-white rounded-xl overflow-hidden mb-8">
+                    <iframe
+                        src="https://calendly.com/lakshaytrw24/ai-booking-demo"
+                        width="100%"
+                        height="100%"
+                        frameborder="0"
+                        title="Calendly Scheduling"
+                        class="w-full h-full"
+                    ></iframe>
+                </div>
+
+                <a href="https://calendly.com/lakshaytrw24/ai-booking-demo" target="_blank" class="inline-flex items-center gap-2 text-primary hover:text-white transition-colors text-sm">
+                    Having trouble? Open in New Tab <i data-lucide="external-link" class="w-4 h-4"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Auth Section -->
+    <section class="py-24 bg-black border-y border-white/5">
+        <div class="max-w-md mx-auto px-4">
+            <div class="bg-secondary p-8 rounded-2xl border border-white/10 animate-on-scroll fade-in-up">
+                <div class="flex justify-center mb-6">
+                    <div class="p-3 bg-primary/10 rounded-full text-primary">
+                        <i data-lucide="lock" class="w-6 h-6"></i>
+                    </div>
+                </div>
+
+                <h2 id="auth-title" class="text-2xl font-bold text-white text-center mb-6">
+                    Client Login
+                </h2>
+
+                <form id="auth-form" class="space-y-4" onsubmit="event.preventDefault()">
+                    <div>
+                        <input type="email" placeholder="Email Address" class="w-full bg-black border border-white/10 rounded-lg px-4 py-3 text-white focus:border-primary focus:outline-none transition-colors" />
+                    </div>
+                    <div>
+                        <input type="password" placeholder="Password" class="w-full bg-black border border-white/10 rounded-lg px-4 py-3 text-white focus:border-primary focus:outline-none transition-colors" />
+                    </div>
+
+                    <button id="auth-submit-btn" class="w-full bg-primary hover:bg-blue-600 text-white font-semibold py-3 rounded-lg transition-colors">
+                        Sign In
+                    </button>
+                </form>
+
+                <div class="mt-6 text-center">
+                    <button id="auth-toggle-btn" class="text-gray-400 text-sm hover:text-white">
+                        Don't have an account? Sign Up
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Payment -->
+    <section class="py-24 bg-dark">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-white mb-4">Complete Your Payment Securely</h2>
+                <p class="text-gray-400">Choose the plan that fits your growth needs.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Plan 1 -->
+                <div class="relative p-8 rounded-2xl border border-white/10 bg-secondary animate-on-scroll fade-in-up">
+                    <h3 class="text-xl font-bold text-white mb-2">Starter</h3>
+                    <div class="text-3xl font-bold text-white mb-6">₹9,999<span class="text-sm text-gray-400 font-normal">/month</span></div>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center text-gray-300 text-sm"><i data-lucide="check" class="text-primary mr-2 w-4 h-4"></i>Social Media Management</li>
+                        <li class="flex items-center text-gray-300 text-sm"><i data-lucide="check" class="text-primary mr-2 w-4 h-4"></i>2 Platforms</li>
+                        <li class="flex items-center text-gray-300 text-sm"><i data-lucide="check" class="text-primary mr-2 w-4 h-4"></i>Weekly Reports</li>
+                        <li class="flex items-center text-gray-300 text-sm"><i data-lucide="check" class="text-primary mr-2 w-4 h-4"></i>Email Support</li>
+                    </ul>
+                    <button class="w-full py-3 rounded-lg font-semibold transition-colors bg-white/10 hover:bg-white/20 text-white">Choose Plan</button>
+                </div>
+
+                <!-- Plan 2 -->
+                <div class="relative p-8 rounded-2xl border border-primary bg-primary/5 animate-on-scroll fade-in-up" style="transition-delay: 0.1s">
+                    <div class="absolute top-0 right-0 bg-primary text-white text-xs font-bold px-3 py-1 rounded-bl-lg rounded-tr-lg">POPULAR</div>
+                    <h3 class="text-xl font-bold text-white mb-2">Growth</h3>
+                    <div class="text-3xl font-bold text-white mb-6">₹24,999<span class="text-sm text-gray-400 font-normal">/month</span></div>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center text-gray-300 text-sm"><i data-lucide="check" class="text-primary mr-2 w-4 h-4"></i>All Starter Features</li>
+                        <li class="flex items-center text-gray-300 text-sm"><i data-lucide="check" class="text-primary mr-2 w-4 h-4"></i>Paid Ad Campaigns</li>
+                        <li class="flex items-center text-gray-300 text-sm"><i data-lucide="check" class="text-primary mr-2 w-4 h-4"></i>Content Creation</li>
+                        <li class="flex items-center text-gray-300 text-sm"><i data-lucide="check" class="text-primary mr-2 w-4 h-4"></i>Priority Support</li>
+                    </ul>
+                    <button class="w-full py-3 rounded-lg font-semibold transition-colors bg-primary hover:bg-blue-600 text-white">Choose Plan</button>
+                </div>
+
+                <!-- Plan 3 -->
+                <div class="relative p-8 rounded-2xl border border-white/10 bg-secondary animate-on-scroll fade-in-up" style="transition-delay: 0.2s">
+                    <h3 class="text-xl font-bold text-white mb-2">Elite</h3>
+                    <div class="text-3xl font-bold text-white mb-6">Custom<span class="text-sm text-gray-400 font-normal">/month</span></div>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center text-gray-300 text-sm"><i data-lucide="check" class="text-primary mr-2 w-4 h-4"></i>Full Service</li>
+                        <li class="flex items-center text-gray-300 text-sm"><i data-lucide="check" class="text-primary mr-2 w-4 h-4"></i>AI Automation</li>
+                        <li class="flex items-center text-gray-300 text-sm"><i data-lucide="check" class="text-primary mr-2 w-4 h-4"></i>Dedicated Account Manager</li>
+                        <li class="flex items-center text-gray-300 text-sm"><i data-lucide="check" class="text-primary mr-2 w-4 h-4"></i>24/7 Support</li>
+                    </ul>
+                    <button class="w-full py-3 rounded-lg font-semibold transition-colors bg-white/10 hover:bg-white/20 text-white">Choose Plan</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="py-24 bg-black">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+                <div class="animate-on-scroll fade-in-left">
+                    <h2 class="text-4xl font-bold text-white mb-6">Let’s Grow Together</h2>
+                    <p class="text-gray-400 mb-8">Ready to take your brand to the next level? Contact us today for a free consultation.</p>
+                    <div class="space-y-6">
+                        <div class="flex items-center text-gray-300">
+                            <div class="w-12 h-12 bg-secondary rounded-lg flex items-center justify-center mr-4 text-primary">
+                                <i data-lucide="mail" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-gray-500 uppercase">Email</p>
+                                <a href="mailto:hello@10xmedia.co" class="hover:text-primary transition-colors">hello@10xmedia.co</a>
+                            </div>
+                        </div>
+                        <div class="flex items-center text-gray-300">
+                            <div class="w-12 h-12 bg-secondary rounded-lg flex items-center justify-center mr-4 text-primary">
+                                <i data-lucide="phone" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-gray-500 uppercase">Phone</p>
+                                <a href="tel:+919876543210" class="hover:text-primary transition-colors">+91-XXXXXXXXXX</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-secondary p-8 rounded-2xl border border-white/10 animate-on-scroll fade-in-right">
+                    <form action="https://formspree.io/f/xyyllpkd" method="POST" class="space-y-4">
+                        <div>
+                            <label class="block text-gray-400 text-sm mb-2">Name</label>
+                            <input type="text" name="name" required class="w-full bg-black border border-white/10 rounded-lg px-4 py-3 text-white focus:border-primary focus:outline-none transition-colors" />
+                        </div>
+                        <div>
+                            <label class="block text-gray-400 text-sm mb-2">Email</label>
+                            <input type="email" name="email" required class="w-full bg-black border border-white/10 rounded-lg px-4 py-3 text-white focus:border-primary focus:outline-none transition-colors" />
+                        </div>
+                        <div>
+                            <label class="block text-gray-400 text-sm mb-2">Message</label>
+                            <textarea rows="4" name="message" required class="w-full bg-black border border-white/10 rounded-lg px-4 py-3 text-white focus:border-primary focus:outline-none transition-colors"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-primary hover:bg-blue-600 text-white font-semibold py-3 rounded-lg transition-colors shadow-[0_0_15px_rgba(0,123,255,0.3)]">
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- Footer -->
-    <footer class="w-full bg-black border-t border-white/10 pt-16 pb-8 mt-auto">
+    <footer class="w-full bg-black border-t border-white/10 pt-16 pb-8">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
                 <div class="col-span-1 md:col-span-1">
-                    <a href="index.html" class="block mb-4 hover:opacity-80 transition-opacity">
-                        <div class="flex items-center text-3xl font-extrabold tracking-tighter" style="font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;">
-                            <span class="text-white">10x</span><span class="text-gray-300">Media</span>
-                        </div>
+                    <a href="#" class="block mb-4">
+                        <img src="logo.png" alt="10X Media" class="h-12 w-auto">
                     </a>
                     <p class="text-gray-400 text-sm">
                         Helping brands scale through data-driven social media strategies and creative execution.
@@ -83,11 +504,11 @@
                 <div>
                     <h3 class="text-white font-semibold mb-4">Navigation</h3>
                     <ul class="space-y-2">
-                        <li><a href="index.html" class="text-gray-400 hover:text-primary transition-colors text-sm">Home</a></li>
-                        <li><a href="about.html" class="text-gray-400 hover:text-primary transition-colors text-sm">About</a></li>
-                        <li><a href="services.html" class="text-gray-400 hover:text-primary transition-colors text-sm">Services</a></li>
-                        <li><a href="results.html" class="text-gray-400 hover:text-primary transition-colors text-sm">Results</a></li>
-                        <li><a href="contact.html" class="text-gray-400 hover:text-primary transition-colors text-sm">Contact</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-primary transition-colors text-sm">Home</a></li>
+                        <li><a href="#about" class="text-gray-400 hover:text-primary transition-colors text-sm">About</a></li>
+                        <li><a href="#services" class="text-gray-400 hover:text-primary transition-colors text-sm">Services</a></li>
+                        <li><a href="#results" class="text-gray-400 hover:text-primary transition-colors text-sm">Results</a></li>
+                        <li><a href="#contact" class="text-gray-400 hover:text-primary transition-colors text-sm">Contact</a></li>
                     </ul>
                 </div>
                 <div>
@@ -123,6 +544,8 @@
             </div>
         </div>
     </footer>
+
+    <!-- Scripts -->
     <script src="script.js"></script>
 </body>
 </html>
