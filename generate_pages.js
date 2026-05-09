@@ -1,0 +1,153 @@
+const fs = require('fs');
+
+const head = `
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>10X Media - Growth Partners</title>
+    <meta name="description" content="We Help Brands Scale Through Social Media.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { primary: "#007BFF", dark: "#0A0A0A", secondary: "#111111" },
+                    backgroundImage: { "hero-gradient": "linear-gradient(to bottom, #000000, #111111)" }
+                }
+            }
+        }
+    </script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-black text-white min-h-screen cursor-none">
+    <div class="custom-cursor"></div>
+    <div class="custom-cursor-follower"></div>
+
+    <nav class="fixed w-full z-50 bg-black/80 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex-shrink-0">
+                    <a href="index.html" class="block">
+                        <img src="logo.png" alt="10X Media" class="h-10 w-auto">
+                    </a>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="index.html" class="text-gray-300 hover:text-primary px-3 py-2 rounded-md text-sm font-medium transition-colors">Home</a>
+                        <a href="about.html" class="text-gray-300 hover:text-primary px-3 py-2 rounded-md text-sm font-medium transition-colors">About</a>
+                        <a href="services.html" class="text-gray-300 hover:text-primary px-3 py-2 rounded-md text-sm font-medium transition-colors">Services</a>
+                        <a href="results.html" class="text-gray-300 hover:text-primary px-3 py-2 rounded-md text-sm font-medium transition-colors">Results</a>
+                        <a href="contact.html" class="text-gray-300 hover:text-primary px-3 py-2 rounded-md text-sm font-medium transition-colors">Contact</a>
+                        <a href="auth.html" class="text-gray-300 hover:text-primary px-3 py-2 rounded-md text-sm font-medium transition-colors">Login</a>
+                        <a href="contact.html#booking" class="bg-primary hover:bg-blue-600 text-white px-4 py-2 rounded-full text-sm font-medium transition-all shadow-[0_0_15px_rgba(0,123,255,0.5)]">
+                            Book Strategy Call
+                        </a>
+                    </div>
+                </div>
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-gray-300 hover:text-white p-2">
+                        <i data-lucide="menu" id="menu-icon"></i>
+                        <i data-lucide="x" id="close-icon" class="hidden"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-black border-b border-white/10">
+                <a href="index.html" class="mobile-link text-gray-300 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Home</a>
+                <a href="about.html" class="mobile-link text-gray-300 hover:text-white block px-3 py-2 rounded-md text-base font-medium">About</a>
+                <a href="services.html" class="mobile-link text-gray-300 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Services</a>
+                <a href="results.html" class="mobile-link text-gray-300 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Results</a>
+                <a href="contact.html" class="mobile-link text-gray-300 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Contact</a>
+                <a href="auth.html" class="mobile-link text-gray-300 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Login</a>
+            </div>
+        </div>
+    </nav>
+    <main class="pt-16">
+`;
+
+const footer = `
+    </main>
+    <footer class="w-full bg-black border-t border-white/10 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                <div class="col-span-1 md:col-span-1">
+                    <a href="index.html" class="block mb-4">
+                        <img src="logo.png" alt="10X Media" class="h-12 w-auto">
+                    </a>
+                    <p class="text-gray-400 text-sm">Helping brands scale through data-driven social media strategies and creative execution.</p>
+                </div>
+                <div>
+                    <h3 class="text-white font-semibold mb-4">Navigation</h3>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-gray-400 hover:text-primary transition-colors text-sm">Home</a></li>
+                        <li><a href="about.html" class="text-gray-400 hover:text-primary transition-colors text-sm">About</a></li>
+                        <li><a href="services.html" class="text-gray-400 hover:text-primary transition-colors text-sm">Services</a></li>
+                        <li><a href="results.html" class="text-gray-400 hover:text-primary transition-colors text-sm">Results</a></li>
+                        <li><a href="contact.html" class="text-gray-400 hover:text-primary transition-colors text-sm">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-white font-semibold mb-4">Legal</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-primary transition-colors text-sm">Privacy Policy</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-primary transition-colors text-sm">Terms of Service</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-white font-semibold mb-4">Connect</h3>
+                    <div class="flex space-x-4">
+                        <a href="https://linkedin.com/company/10xmedia-co" target="_blank" class="text-gray-400 hover:text-primary transition-colors"><i data-lucide="linkedin" class="w-5 h-5"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-primary transition-colors"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-primary transition-colors"><i data-lucide="youtube" class="w-5 h-5"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-primary transition-colors"><i data-lucide="twitter" class="w-5 h-5"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-500 text-sm">© 2025 10x Media | All Rights Reserved.</p>
+                <div class="text-gray-500 text-sm mt-2 md:mt-0">Designed for Growth 🚀</div>
+            </div>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>
+`;
+
+// Read the massive index.html file to extract sections
+const content = fs.readFileSync('index.html', 'utf8');
+
+// Regex patterns to extract sections
+const heroRegex = /<!-- Hero -->([\s\S]*?)<!-- About -->/;
+const aboutRegex = /<!-- About -->([\s\S]*?)<!-- Services -->/;
+const servicesRegex = /<!-- Services -->([\s\S]*?)<!-- Results -->/;
+const resultsRegex = /<!-- Results -->([\s\S]*?)<!-- Testimonials -->/;
+const testimonialsRegex = /<!-- Testimonials -->([\s\S]*?)<!-- Booking -->/;
+const bookingRegex = /<!-- Booking -->([\s\S]*?)<!-- Auth Section -->/;
+const authRegex = /<!-- Auth Section -->([\s\S]*?)<!-- Payment -->/;
+const paymentRegex = /<!-- Payment -->([\s\S]*?)<!-- Contact -->/;
+const contactRegex = /<!-- Contact -->([\s\S]*?)<!-- Footer -->/;
+
+const hero = content.match(heroRegex)[1];
+const about = content.match(aboutRegex)[1];
+const services = content.match(servicesRegex)[1];
+const results = content.match(resultsRegex)[1];
+const testimonials = content.match(testimonialsRegex)[1];
+const booking = content.match(bookingRegex)[1];
+const auth = content.match(authRegex)[1];
+const payment = content.match(paymentRegex)[1];
+const contact = content.match(contactRegex)[1];
+
+// Generate files
+fs.writeFileSync('index.html', head + hero + testimonials + footer);
+fs.writeFileSync('about.html', head + about + footer);
+fs.writeFileSync('services.html', head + services + payment + footer);
+fs.writeFileSync('results.html', head + results + footer);
+fs.writeFileSync('contact.html', head + contact + booking + footer);
+fs.writeFileSync('auth.html', head + auth + footer);
+
+console.log("Multi-page structure generated successfully.");

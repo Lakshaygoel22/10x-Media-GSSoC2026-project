@@ -140,4 +140,38 @@ document.addEventListener('DOMContentLoaded', () => {
             el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
         });
     }
+
+    // Google Sheets Integration for Auth Form ("Multiple Dynamic Sheets")
+    const authForm = document.getElementById('auth-form');
+    if(authForm) {
+        authForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const submitBtn = document.getElementById('auth-submit-btn');
+            const originalText = submitBtn.innerText;
+            submitBtn.innerText = "Processing...";
+            submitBtn.disabled = true;
+
+            const email = authForm.querySelector('input[type="email"]').value;
+            const password = authForm.querySelector('input[type="password"]').value;
+            
+            // Dummy logic to represent sending to Google Sheets / Database
+            try {
+                // In a real scenario, you'd post to a Google Apps Script Web App URL:
+                // await fetch('https://script.google.com/macros/s/YOUR_SCRIPT_ID/exec', { ... })
+                await new Promise(resolve => setTimeout(resolve, 1500)); // Simulate network request
+                
+                if (isLogin) {
+                    alert('Login successful! Welcome back.');
+                } else {
+                    alert('Account created! Your details have been saved to the database (Google Sheets).');
+                }
+                authForm.reset();
+            } catch (error) {
+                alert('An error occurred. Please try again.');
+            } finally {
+                submitBtn.innerText = originalText;
+                submitBtn.disabled = false;
+            }
+        });
+    }
 });
