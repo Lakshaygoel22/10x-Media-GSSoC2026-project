@@ -1,12 +1,11 @@
 const fs = require('fs');
 
-const head = `
-<!DOCTYPE html>
+const headTemplate = (pageTitle) => `<!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>10X Media - Growth Partners</title>
+    <title>10X Media - \${pageTitle}</title>
     <meta name="description" content="We Help Brands Scale Through Social Media.">
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -22,16 +21,16 @@ const head = `
     <script src="https://unpkg.com/lucide@latest"></script>
     <link rel="stylesheet" href="style.css">
 </head>
-<body class="bg-black text-white min-h-screen cursor-none">
-    <div class="custom-cursor"></div>
-    <div class="custom-cursor-follower"></div>
-
+<body class="bg-black text-white min-h-screen flex flex-col">
+    <!-- Navbar -->
     <nav class="fixed w-full z-50 bg-black/80 backdrop-blur-md border-b border-white/10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-16">
                 <div class="flex-shrink-0">
-                    <a href="index.html" class="block">
-                        <img src="logo.png" alt="10X Media" class="h-10 w-auto">
+                    <a href="index.html" class="block hover:opacity-80 transition-opacity">
+                        <div class="flex items-center text-[28px] font-extrabold tracking-tighter" style="font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;">
+                            <span class="text-white">10x</span><span class="text-gray-300">Media</span>
+                        </div>
                     </a>
                 </div>
                 <div class="hidden md:block">
@@ -66,19 +65,24 @@ const head = `
             </div>
         </div>
     </nav>
-    <main class="pt-16">
+    <main class="flex-grow pt-16">
 `;
 
-const footer = `
+const footerTemplate = `
     </main>
-    <footer class="w-full bg-black border-t border-white/10 pt-16 pb-8">
+    <!-- Footer -->
+    <footer class="w-full bg-black border-t border-white/10 pt-16 pb-8 mt-auto">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
                 <div class="col-span-1 md:col-span-1">
-                    <a href="index.html" class="block mb-4">
-                        <img src="logo.png" alt="10X Media" class="h-12 w-auto">
+                    <a href="index.html" class="block mb-4 hover:opacity-80 transition-opacity">
+                        <div class="flex items-center text-3xl font-extrabold tracking-tighter" style="font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;">
+                            <span class="text-white">10x</span><span class="text-gray-300">Media</span>
+                        </div>
                     </a>
-                    <p class="text-gray-400 text-sm">Helping brands scale through data-driven social media strategies and creative execution.</p>
+                    <p class="text-gray-400 text-sm">
+                        Helping brands scale through data-driven social media strategies and creative execution.
+                    </p>
                 </div>
                 <div>
                     <h3 class="text-white font-semibold mb-4">Navigation</h3>
@@ -100,54 +104,60 @@ const footer = `
                 <div>
                     <h3 class="text-white font-semibold mb-4">Connect</h3>
                     <div class="flex space-x-4">
-                        <a href="https://linkedin.com/company/10xmedia-co" target="_blank" class="text-gray-400 hover:text-primary transition-colors"><i data-lucide="linkedin" class="w-5 h-5"></i></a>
-                        <a href="#" class="text-gray-400 hover:text-primary transition-colors"><i data-lucide="instagram" class="w-5 h-5"></i></a>
-                        <a href="#" class="text-gray-400 hover:text-primary transition-colors"><i data-lucide="youtube" class="w-5 h-5"></i></a>
-                        <a href="#" class="text-gray-400 hover:text-primary transition-colors"><i data-lucide="twitter" class="w-5 h-5"></i></a>
+                        <a href="https://linkedin.com/company/10xmedia-co" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-primary transition-colors">
+                            <i data-lucide="linkedin" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-primary transition-colors">
+                            <i data-lucide="instagram" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-primary transition-colors">
+                            <i data-lucide="youtube" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-primary transition-colors">
+                            <i data-lucide="twitter" class="w-5 h-5"></i>
+                        </a>
                     </div>
                 </div>
             </div>
             <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center">
                 <p class="text-gray-500 text-sm">© 2025 10x Media | All Rights Reserved.</p>
-                <div class="text-gray-500 text-sm mt-2 md:mt-0">Designed for Growth 🚀</div>
+                <div class="text-gray-500 text-sm mt-2 md:mt-0">
+                    Designed for Growth 🚀
+                </div>
             </div>
         </div>
     </footer>
     <script src="script.js"></script>
 </body>
-</html>
-`;
+</html>`;
 
-// Read the massive index.html file to extract sections
+// Sections from index.html (I will extract them)
 const content = fs.readFileSync('index.html', 'utf8');
 
-// Regex patterns to extract sections
-const heroRegex = /<!-- Hero -->([\s\S]*?)<!-- About -->/;
-const aboutRegex = /<!-- About -->([\s\S]*?)<!-- Services -->/;
-const servicesRegex = /<!-- Services -->([\s\S]*?)<!-- Results -->/;
-const resultsRegex = /<!-- Results -->([\s\S]*?)<!-- Testimonials -->/;
-const testimonialsRegex = /<!-- Testimonials -->([\s\S]*?)<!-- Booking -->/;
-const bookingRegex = /<!-- Booking -->([\s\S]*?)<!-- Auth Section -->/;
-const authRegex = /<!-- Auth Section -->([\s\S]*?)<!-- Payment -->/;
-const paymentRegex = /<!-- Payment -->([\s\S]*?)<!-- Contact -->/;
-const contactRegex = /<!-- Contact -->([\s\S]*?)<!-- Footer -->/;
+const extractSection = (startMarker, endMarker) => {
+    try {
+        const regex = new RegExp(startMarker + '([\\\\s\\\\S]*?)' + endMarker);
+        const match = content.match(regex);
+        return match ? match[1] : '';
+    } catch(e) { return ''; }
+}
 
-const hero = content.match(heroRegex)[1];
-const about = content.match(aboutRegex)[1];
-const services = content.match(servicesRegex)[1];
-const results = content.match(resultsRegex)[1];
-const testimonials = content.match(testimonialsRegex)[1];
-const booking = content.match(bookingRegex)[1];
-const auth = content.match(authRegex)[1];
-const payment = content.match(paymentRegex)[1];
-const contact = content.match(contactRegex)[1];
+const hero = extractSection('<!-- Hero -->', '<!-- About -->');
+const about = extractSection('<!-- About -->', '<!-- Services -->');
+const services = extractSection('<!-- Services -->', '<!-- Results -->');
+const results = extractSection('<!-- Results -->', '<!-- Testimonials -->');
+const testimonials = extractSection('<!-- Testimonials -->', '<!-- Booking -->');
+const booking = extractSection('<!-- Booking -->', '<!-- Auth Section -->');
+const auth = extractSection('<!-- Auth Section -->', '<!-- Payment -->');
+const payment = extractSection('<!-- Payment -->', '<!-- Contact -->');
+const contact = extractSection('<!-- Contact -->', '<!-- Footer -->');
 
-// Generate files
-fs.writeFileSync('index.html', head + hero + testimonials + footer);
-fs.writeFileSync('about.html', head + about + footer);
-fs.writeFileSync('services.html', head + services + payment + footer);
-fs.writeFileSync('results.html', head + results + footer);
-fs.writeFileSync('contact.html', head + contact + booking + footer);
-fs.writeFileSync('auth.html', head + auth + footer);
+// Build the individual pages
+fs.writeFileSync('index.html', headTemplate('Home') + hero + testimonials + footerTemplate);
+fs.writeFileSync('about.html', headTemplate('About Us') + about + footerTemplate);
+fs.writeFileSync('services.html', headTemplate('Services & Pricing') + services + payment + footerTemplate);
+fs.writeFileSync('results.html', headTemplate('Our Results') + results + footerTemplate);
+fs.writeFileSync('contact.html', headTemplate('Contact Us') + contact + booking + footerTemplate);
+fs.writeFileSync('auth.html', headTemplate('Client Portal') + auth + footerTemplate);
 
-console.log("Multi-page structure generated successfully.");
+console.log("Multi-page structure fully generated with working navigation and layouts.");

@@ -1,10 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>10X Media - Growth Partners</title>
+    <title>10X Media - ${pageTitle}</title>
     <meta name="description" content="We Help Brands Scale Through Social Media.">
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -20,16 +19,16 @@
     <script src="https://unpkg.com/lucide@latest"></script>
     <link rel="stylesheet" href="style.css">
 </head>
-<body class="bg-black text-white min-h-screen cursor-none">
-    <div class="custom-cursor"></div>
-    <div class="custom-cursor-follower"></div>
-
+<body class="bg-black text-white min-h-screen flex flex-col">
+    <!-- Navbar -->
     <nav class="fixed w-full z-50 bg-black/80 backdrop-blur-md border-b border-white/10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-16">
                 <div class="flex-shrink-0">
-                    <a href="index.html" class="block">
-                        <img src="logo.png" alt="10X Media" class="h-10 w-auto">
+                    <a href="index.html" class="block hover:opacity-80 transition-opacity">
+                        <div class="flex items-center text-[28px] font-extrabold tracking-tighter" style="font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;">
+                            <span class="text-white">10x</span><span class="text-gray-300">Media</span>
+                        </div>
                     </a>
                 </div>
                 <div class="hidden md:block">
@@ -64,119 +63,22 @@
             </div>
         </div>
     </nav>
-    <main class="pt-16">
+    <main class="flex-grow pt-16">
 
-    <section class="relative min-h-screen flex items-center justify-center overflow-hidden bg-hero-gradient pt-16">
-        <div class="absolute inset-0 w-full h-full bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-blue-900/20 via-black to-black opacity-50"></div>
-
-        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center animate-fade-in-up">
-            <span class="inline-block py-1 px-3 rounded-full bg-white/5 border border-white/10 text-primary text-sm font-semibold mb-6 backdrop-blur-sm">
-                🚀 Trusted by 80+ clients worldwide
-            </span>
-
-            <h1 class="text-5xl md:text-7xl font-bold tracking-tight text-white mb-6">
-                We Help Brands Scale Through <br class="hidden md:block" />
-                <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-blue-400">
-                    Social Media
-                </span>
-            </h1>
-
-            <p class="mt-4 text-xl text-gray-400 max-w-2xl mx-auto mb-10">
-                Join 80+ businesses that grew faster with 10X Media. Data-backed strategies, creative execution, and guaranteed results.
-            </p>
-
-            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-                <a href="https://calendly.com/lakshaytrw24/ai-booking-demo" target="_blank" class="w-full sm:w-auto px-8 py-4 bg-primary hover:bg-blue-600 text-white rounded-full font-semibold transition-all shadow-[0_0_20px_rgba(0,123,255,0.4)] flex items-center justify-center gap-2 group">
-                    Book a Free Strategy Call
-                    <i data-lucide="arrow-right" class="group-hover:translate-x-1 transition-transform w-5 h-5"></i>
-                </a>
-
-                <a href="#results" class="w-full sm:w-auto px-8 py-4 bg-white/5 hover:bg-white/10 border border-white/10 text-white rounded-full font-semibold transition-all backdrop-blur-sm">
-                    View Our Work
-                </a>
-            </div>
-        </div>
-
-        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 text-gray-500 animate-bounce">
-            <i data-lucide="chevron-down" class="w-8 h-8"></i>
-        </div>
-    </section>
-
-    
-    <section class="py-24 bg-black">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
-                <h2 class="text-4xl font-bold text-white mb-4">What Our Clients Say</h2>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <!-- Testimonial 1 -->
-                <div class="bg-secondary p-8 rounded-2xl border border-white/5 hover:border-primary/50 transition-colors animate-on-scroll fade-in-up">
-                    <div class="flex gap-1 mb-4 text-primary">
-                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
-                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
-                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
-                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
-                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
-                    </div>
-                    <p class="text-gray-300 mb-6 italic">"10X Media transformed our online presence. The team is professional, creative, and data-driven."</p>
-                    <div class="flex items-center gap-4">
-                        <div class="w-10 h-10 rounded-full bg-gray-700"></div>
-                        <div>
-                            <h4 class="text-white font-semibold text-sm">Alex Johnson</h4>
-                            <p class="text-gray-500 text-xs">CEO, TechStart</p>
-                        </div>
-                    </div>
-                </div>
-                <!-- Testimonial 2 -->
-                <div class="bg-secondary p-8 rounded-2xl border border-white/5 hover:border-primary/50 transition-colors animate-on-scroll fade-in-up" style="transition-delay: 0.1s">
-                    <div class="flex gap-1 mb-4 text-primary">
-                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
-                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
-                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
-                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
-                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
-                    </div>
-                    <p class="text-gray-300 mb-6 italic">"The best agency we've worked with. Our sales doubled within 6 months of starting the partnership."</p>
-                    <div class="flex items-center gap-4">
-                        <div class="w-10 h-10 rounded-full bg-gray-700"></div>
-                        <div>
-                            <h4 class="text-white font-semibold text-sm">Sarah Williams</h4>
-                            <p class="text-gray-500 text-xs">Marketing Director, LuxeFashion</p>
-                        </div>
-                    </div>
-                </div>
-                <!-- Testimonial 3 -->
-                <div class="bg-secondary p-8 rounded-2xl border border-white/5 hover:border-primary/50 transition-colors animate-on-scroll fade-in-up" style="transition-delay: 0.2s">
-                    <div class="flex gap-1 mb-4 text-primary">
-                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
-                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
-                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
-                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
-                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
-                    </div>
-                    <p class="text-gray-300 mb-6 italic">"Incredible results. Their AI automation strategies saved us countless hours and improved lead quality."</p>
-                    <div class="flex items-center gap-4">
-                        <div class="w-10 h-10 rounded-full bg-gray-700"></div>
-                        <div>
-                            <h4 class="text-white font-semibold text-sm">Michael Chen</h4>
-                            <p class="text-gray-500 text-xs">Founder, GrowthHacks</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    
     </main>
-    <footer class="w-full bg-black border-t border-white/10 pt-16 pb-8">
+    <!-- Footer -->
+    <footer class="w-full bg-black border-t border-white/10 pt-16 pb-8 mt-auto">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
                 <div class="col-span-1 md:col-span-1">
-                    <a href="index.html" class="block mb-4">
-                        <img src="logo.png" alt="10X Media" class="h-12 w-auto">
+                    <a href="index.html" class="block mb-4 hover:opacity-80 transition-opacity">
+                        <div class="flex items-center text-3xl font-extrabold tracking-tighter" style="font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;">
+                            <span class="text-white">10x</span><span class="text-gray-300">Media</span>
+                        </div>
                     </a>
-                    <p class="text-gray-400 text-sm">Helping brands scale through data-driven social media strategies and creative execution.</p>
+                    <p class="text-gray-400 text-sm">
+                        Helping brands scale through data-driven social media strategies and creative execution.
+                    </p>
                 </div>
                 <div>
                     <h3 class="text-white font-semibold mb-4">Navigation</h3>
@@ -198,16 +100,26 @@
                 <div>
                     <h3 class="text-white font-semibold mb-4">Connect</h3>
                     <div class="flex space-x-4">
-                        <a href="https://linkedin.com/company/10xmedia-co" target="_blank" class="text-gray-400 hover:text-primary transition-colors"><i data-lucide="linkedin" class="w-5 h-5"></i></a>
-                        <a href="#" class="text-gray-400 hover:text-primary transition-colors"><i data-lucide="instagram" class="w-5 h-5"></i></a>
-                        <a href="#" class="text-gray-400 hover:text-primary transition-colors"><i data-lucide="youtube" class="w-5 h-5"></i></a>
-                        <a href="#" class="text-gray-400 hover:text-primary transition-colors"><i data-lucide="twitter" class="w-5 h-5"></i></a>
+                        <a href="https://linkedin.com/company/10xmedia-co" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-primary transition-colors">
+                            <i data-lucide="linkedin" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-primary transition-colors">
+                            <i data-lucide="instagram" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-primary transition-colors">
+                            <i data-lucide="youtube" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-primary transition-colors">
+                            <i data-lucide="twitter" class="w-5 h-5"></i>
+                        </a>
                     </div>
                 </div>
             </div>
             <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center">
                 <p class="text-gray-500 text-sm">© 2025 10x Media | All Rights Reserved.</p>
-                <div class="text-gray-500 text-sm mt-2 md:mt-0">Designed for Growth 🚀</div>
+                <div class="text-gray-500 text-sm mt-2 md:mt-0">
+                    Designed for Growth 🚀
+                </div>
             </div>
         </div>
     </footer>

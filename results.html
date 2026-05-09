@@ -1,10 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>10X Media - Growth Partners</title>
+    <title>10X Media - ${pageTitle}</title>
     <meta name="description" content="We Help Brands Scale Through Social Media.">
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -20,16 +19,16 @@
     <script src="https://unpkg.com/lucide@latest"></script>
     <link rel="stylesheet" href="style.css">
 </head>
-<body class="bg-black text-white min-h-screen cursor-none">
-    <div class="custom-cursor"></div>
-    <div class="custom-cursor-follower"></div>
-
+<body class="bg-black text-white min-h-screen flex flex-col">
+    <!-- Navbar -->
     <nav class="fixed w-full z-50 bg-black/80 backdrop-blur-md border-b border-white/10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-16">
                 <div class="flex-shrink-0">
-                    <a href="index.html" class="block">
-                        <img src="logo.png" alt="10X Media" class="h-10 w-auto">
+                    <a href="index.html" class="block hover:opacity-80 transition-opacity">
+                        <div class="flex items-center text-[28px] font-extrabold tracking-tighter" style="font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;">
+                            <span class="text-white">10x</span><span class="text-gray-300">Media</span>
+                        </div>
                     </a>
                 </div>
                 <div class="hidden md:block">
@@ -64,62 +63,22 @@
             </div>
         </div>
     </nav>
-    <main class="pt-16">
+    <main class="flex-grow pt-16">
 
-    <section id="results" class="py-24 bg-dark">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="mb-16 animate-on-scroll fade-in-up">
-                <h2 class="text-4xl md:text-5xl font-bold text-white mb-6">Results That Speak</h2>
-                <p class="text-gray-400 text-lg">Don't just take our word for it. See the impact we've made.</p>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <!-- Case 1 -->
-                <div class="relative group overflow-hidden rounded-3xl animate-on-scroll fade-in-up" style="transition-delay: 0s">
-                    <div class="absolute inset-0 bg-gradient-to-br from-blue-500 to-cyan-500 opacity-10 group-hover:opacity-20 transition-opacity"></div>
-                    <div class="relative p-8 h-full flex flex-col justify-between border border-white/5 hover:border-white/20 transition-colors bg-white/5">
-                        <div>
-                            <h3 class="text-sm font-semibold text-gray-400 mb-2 uppercase tracking-wider">TechFlow Inc.</h3>
-                            <div class="text-3xl font-bold text-white mb-4 leading-tight">320% Increase in Engagement</div>
-                            <p class="text-gray-300">Complete social media revamp leading to record community growth in 3 months.</p>
-                        </div>
-                    </div>
-                </div>
-                <!-- Case 2 -->
-                <div class="relative group overflow-hidden rounded-3xl animate-on-scroll fade-in-up" style="transition-delay: 0.2s">
-                    <div class="absolute inset-0 bg-gradient-to-br from-purple-500 to-pink-500 opacity-10 group-hover:opacity-20 transition-opacity"></div>
-                    <div class="relative p-8 h-full flex flex-col justify-between border border-white/5 hover:border-white/20 transition-colors bg-white/5">
-                        <div>
-                            <h3 class="text-sm font-semibold text-gray-400 mb-2 uppercase tracking-wider">UrbanStyle</h3>
-                            <div class="text-3xl font-bold text-white mb-4 leading-tight">4.5x ROAS on Paid Ads</div>
-                            <p class="text-gray-300">Targeted Instagram ad campaigns that scaled e-commerce sales significantly.</p>
-                        </div>
-                    </div>
-                </div>
-                <!-- Case 3 -->
-                <div class="relative group overflow-hidden rounded-3xl animate-on-scroll fade-in-up" style="transition-delay: 0.4s">
-                    <div class="absolute inset-0 bg-gradient-to-br from-amber-400 to-orange-500 opacity-10 group-hover:opacity-20 transition-opacity"></div>
-                    <div class="relative p-8 h-full flex flex-col justify-between border border-white/5 hover:border-white/20 transition-colors bg-white/5">
-                        <div>
-                            <h3 class="text-sm font-semibold text-gray-400 mb-2 uppercase tracking-wider">FinWise</h3>
-                            <div class="text-3xl font-bold text-white mb-4 leading-tight">10k+ Leads Generated</div>
-                            <p class="text-gray-300">AI-driven lead generation funnel setup for a fintech consulting firm.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    
     </main>
-    <footer class="w-full bg-black border-t border-white/10 pt-16 pb-8">
+    <!-- Footer -->
+    <footer class="w-full bg-black border-t border-white/10 pt-16 pb-8 mt-auto">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
                 <div class="col-span-1 md:col-span-1">
-                    <a href="index.html" class="block mb-4">
-                        <img src="logo.png" alt="10X Media" class="h-12 w-auto">
+                    <a href="index.html" class="block mb-4 hover:opacity-80 transition-opacity">
+                        <div class="flex items-center text-3xl font-extrabold tracking-tighter" style="font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;">
+                            <span class="text-white">10x</span><span class="text-gray-300">Media</span>
+                        </div>
                     </a>
-                    <p class="text-gray-400 text-sm">Helping brands scale through data-driven social media strategies and creative execution.</p>
+                    <p class="text-gray-400 text-sm">
+                        Helping brands scale through data-driven social media strategies and creative execution.
+                    </p>
                 </div>
                 <div>
                     <h3 class="text-white font-semibold mb-4">Navigation</h3>
@@ -141,16 +100,26 @@
                 <div>
                     <h3 class="text-white font-semibold mb-4">Connect</h3>
                     <div class="flex space-x-4">
-                        <a href="https://linkedin.com/company/10xmedia-co" target="_blank" class="text-gray-400 hover:text-primary transition-colors"><i data-lucide="linkedin" class="w-5 h-5"></i></a>
-                        <a href="#" class="text-gray-400 hover:text-primary transition-colors"><i data-lucide="instagram" class="w-5 h-5"></i></a>
-                        <a href="#" class="text-gray-400 hover:text-primary transition-colors"><i data-lucide="youtube" class="w-5 h-5"></i></a>
-                        <a href="#" class="text-gray-400 hover:text-primary transition-colors"><i data-lucide="twitter" class="w-5 h-5"></i></a>
+                        <a href="https://linkedin.com/company/10xmedia-co" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-primary transition-colors">
+                            <i data-lucide="linkedin" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-primary transition-colors">
+                            <i data-lucide="instagram" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-primary transition-colors">
+                            <i data-lucide="youtube" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-primary transition-colors">
+                            <i data-lucide="twitter" class="w-5 h-5"></i>
+                        </a>
                     </div>
                 </div>
             </div>
             <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center">
                 <p class="text-gray-500 text-sm">© 2025 10x Media | All Rights Reserved.</p>
-                <div class="text-gray-500 text-sm mt-2 md:mt-0">Designed for Growth 🚀</div>
+                <div class="text-gray-500 text-sm mt-2 md:mt-0">
+                    Designed for Growth 🚀
+                </div>
             </div>
         </div>
     </footer>
