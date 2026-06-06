@@ -28,9 +28,7 @@ const headTemplate = (pageTitle) => `<!DOCTYPE html>
             <div class="flex items-center justify-between h-16">
                 <div class="flex-shrink-0">
                     <a href="index.html" class="block hover:opacity-80 transition-opacity">
-                        <div class="flex items-center text-[28px] font-extrabold tracking-tighter" style="font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;">
-                            <span class="text-white">10x</span><span class="text-gray-300">Media</span>
-                        </div>
+                        <img src="logo.png" alt="10X Media - Social Media Marketing Agency Logo" class="h-10 w-auto">
                     </a>
                 </div>
                 <div class="hidden md:block">
@@ -76,9 +74,7 @@ const footerTemplate = `
             <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
                 <div class="col-span-1 md:col-span-1">
                     <a href="index.html" class="block mb-4 hover:opacity-80 transition-opacity">
-                        <div class="flex items-center text-3xl font-extrabold tracking-tighter" style="font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;">
-                            <span class="text-white">10x</span><span class="text-gray-300">Media</span>
-                        </div>
+                        <img src="logo.png" alt="10X Media - Social Media Marketing Agency Logo" class="h-12 w-auto">
                     </a>
                     <p class="text-gray-400 text-sm">
                         Helping brands scale through data-driven social media strategies and creative execution.
@@ -136,7 +132,7 @@ const content = fs.readFileSync('index.html', 'utf8');
 
 const extractSection = (startMarker, endMarker) => {
     try {
-        const regex = new RegExp(startMarker + '([\\\\s\\\\S]*?)' + endMarker);
+        const regex = new RegExp(startMarker + '([\\s\\S]*?)' + endMarker);
         const match = content.match(regex);
         return match ? match[1] : '';
     } catch(e) { return ''; }
