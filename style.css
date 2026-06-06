@@ -89,12 +89,6 @@ html {
 
 /* Hide default cursor only on devices that support hover */
 @media (hover: hover) and (pointer: fine) {
-    body {
-        cursor: none;
-    }
-    a, button, input, textarea, iframe {
-        cursor: none;
-    }
     /* Cursor hover effect */
     .cursor-hover .custom-cursor {
         width: 12px;
