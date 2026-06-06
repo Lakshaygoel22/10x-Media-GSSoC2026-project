@@ -50,15 +50,15 @@ export default function Contact() {
                         <form className="space-y-4">
                             <div>
                                 <label className="block text-gray-400 text-sm mb-2">Name</label>
-                                <input type="text" className="w-full bg-black border border-white/10 rounded-lg px-4 py-3 text-white focus:border-primary focus:outline-none transition-colors" />
+                                <input type="text" required className="w-full bg-black border border-white/10 rounded-lg px-4 py-3 text-white focus:border-primary focus:outline-none transition-colors invalid:border-red-500/50 invalid:text-red-500" />
                             </div>
                             <div>
                                 <label className="block text-gray-400 text-sm mb-2">Email</label>
-                                <input type="email" className="w-full bg-black border border-white/10 rounded-lg px-4 py-3 text-white focus:border-primary focus:outline-none transition-colors" />
+                                <input type="email" required className="w-full bg-black border border-white/10 rounded-lg px-4 py-3 text-white focus:border-primary focus:outline-none transition-colors invalid:border-red-500/50 invalid:text-red-500" />
                             </div>
                             <div>
                                 <label className="block text-gray-400 text-sm mb-2">Message</label>
-                                <textarea rows={4} className="w-full bg-black border border-white/10 rounded-lg px-4 py-3 text-white focus:border-primary focus:outline-none transition-colors"></textarea>
+                                <textarea rows={4} required className="w-full bg-black border border-white/10 rounded-lg px-4 py-3 text-white focus:border-primary focus:outline-none transition-colors invalid:border-red-500/50 invalid:text-red-500"></textarea>
                             </div>
                             <button className="w-full bg-primary hover:bg-blue-600 text-white font-semibold py-3 rounded-lg transition-colors shadow-[0_0_15px_rgba(0,123,255,0.3)]">
                                 Send Message
