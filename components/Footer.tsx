@@ -39,16 +39,16 @@ export default function Footer() {
                     <div>
                         <h3 className="text-white font-semibold mb-4">Connect</h3>
                         <div className="flex space-x-4">
-                            <a href="https://linkedin.com/company/10xmedia-co" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-primary transition-colors">
+                            <a href="https://linkedin.com/company/10xmedia-co" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-primary transition-colors" aria-label="LinkedIn Profile">
                                 <Linkedin size={20} />
                             </a>
-                            <a href="#" className="text-gray-400 hover:text-primary transition-colors">
+                            <a href="#" className="text-gray-400 hover:text-primary transition-colors" aria-label="Instagram Profile">
                                 <Instagram size={20} />
                             </a>
-                            <a href="#" className="text-gray-400 hover:text-primary transition-colors">
+                            <a href="#" className="text-gray-400 hover:text-primary transition-colors" aria-label="YouTube Channel">
                                 <Youtube size={20} />
                             </a>
-                            <a href="#" className="text-gray-400 hover:text-primary transition-colors">
+                            <a href="#" className="text-gray-400 hover:text-primary transition-colors" aria-label="Twitter Profile">
                                 <Twitter size={20} />
                             </a>
                         </div>
