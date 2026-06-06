@@ -31,14 +31,17 @@ export default function AuthSection() {
                             <input
                                 type="email"
                                 placeholder="Email Address"
-                                className="w-full bg-black border border-white/10 rounded-lg px-4 py-3 text-white focus:border-primary focus:outline-none transition-colors"
+                                required
+                                className="w-full bg-black border border-white/10 rounded-lg px-4 py-3 text-white focus:border-primary focus:outline-none transition-colors invalid:border-red-500/50 invalid:text-red-500"
                             />
                         </div>
                         <div>
                             <input
                                 type="password"
-                                placeholder="Password"
-                                className="w-full bg-black border border-white/10 rounded-lg px-4 py-3 text-white focus:border-primary focus:outline-none transition-colors"
+                                required
+                                minLength={8}
+                                placeholder="Password (min. 8 characters)"
+                                className="w-full bg-black border border-white/10 rounded-lg px-4 py-3 text-white focus:border-primary focus:outline-none transition-colors invalid:border-red-500/50 invalid:text-red-500"
                             />
                         </div>
 
