@@ -28,14 +28,18 @@ export default function AuthSection() {
 
                     <form className="space-y-4" onSubmit={(e) => e.preventDefault()}>
                         <div>
+                            <label htmlFor="email" className="sr-only">Email Address</label>
                             <input
+                                id="email"
                                 type="email"
                                 placeholder="Email Address"
                                 className="w-full bg-black border border-white/10 rounded-lg px-4 py-3 text-white focus:border-primary focus:outline-none transition-colors"
                             />
                         </div>
                         <div>
+                            <label htmlFor="password" className="sr-only">Password</label>
                             <input
+                                id="password"
                                 type="password"
                                 placeholder="Password"
                                 className="w-full bg-black border border-white/10 rounded-lg px-4 py-3 text-white focus:border-primary focus:outline-none transition-colors"

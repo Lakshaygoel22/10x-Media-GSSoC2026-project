@@ -115,23 +115,40 @@ document.addEventListener('DOMContentLoaded', () => {
     if (cursor && follower && window.matchMedia("(pointer: fine)").matches) {
         let mouseX = 0, mouseY = 0;
         let followerX = 0, followerY = 0;
+        let isAnimating = false;
+
+        // Smooth follower animation
+        const animateFollower = () => {
+            const dx = mouseX - followerX;
+            const dy = mouseY - followerY;
+            
+            // Check absolute distance between current and target positions
+            if (Math.abs(dx) < 0.1 && Math.abs(dy) < 0.1) {
+                isAnimating = false;
+                return;
+            }
+
+            followerX += dx * 0.15; // Slightly adjusted for smoother transition
+            followerY += dy * 0.15;
+            
+            follower.style.transform = `translate3d(${followerX}px, ${followerY}px, 0) translate(-50%, -50%)`;
+            
+            requestAnimationFrame(animateFollower);
+        };
 
         document.addEventListener('mousemove', (e) => {
             mouseX = e.clientX;
             mouseY = e.clientY;
             
+            // Direct cursor follows mouse exactly
             cursor.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0) translate(-50%, -50%)`;
-        });
 
-        // Smooth follower animation
-        const animateFollower = () => {
-            followerX += (mouseX - followerX) * 0.2;
-            followerY += (mouseY - followerY) * 0.2;
-            
-            follower.style.transform = `translate3d(${followerX}px, ${followerY}px, 0) translate(-50%, -50%)`;
-            requestAnimationFrame(animateFollower);
-        };
-        animateFollower();
+            // Restart animation loop if it's not already running
+            if (!isAnimating) {
+                isAnimating = true;
+                requestAnimationFrame(animateFollower);
+            }
+        });
 
         // Hover effect for links and buttons
         const interactables = document.querySelectorAll('a, button, input, textarea, iframe');
