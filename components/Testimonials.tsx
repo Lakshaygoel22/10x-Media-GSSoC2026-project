@@ -46,7 +46,12 @@ export default function Testimonials() {
                             </div>
                             <p className="text-gray-300 mb-6 italic">"{t.content}"</p>
                             <div className="flex items-center gap-4">
-                                <div className="w-10 h-10 rounded-full bg-gray-700"></div>
+                                <img 
+                                    src={t.image} 
+                                    alt={t.name} 
+                                    className="w-10 h-10 rounded-full object-cover"
+                                    loading="lazy"
+                                />
                                 <div>
                                     <h4 className="text-white font-semibold text-sm">{t.name}</h4>
                                     <p className="text-gray-500 text-xs">{t.role}</p>
