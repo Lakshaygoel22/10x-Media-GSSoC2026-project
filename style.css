@@ -108,3 +108,120 @@ html {
     }
 }
 
+/* Smooth Scrolling */
+html.light-theme{
+  scroll-behavior: smooth;
+  background-color: #f5f5f5;
+}
+body.light-theme section{
+    background-color: #fff;
+    color: #0a0a0a;
+}
+body.light-theme header h2{
+    background-color: #fff;
+    color: #0a0a0a;
+}
+
+/* Custom Scrollbar (Light Theme) */
+body.light-theme ::-webkit-scrollbar {
+  width: 8px;
+}
+body.light-theme ::-webkit-scrollbar-track {
+  background: #f5f5f5; /* soft cream */
+}
+body.light-theme ::-webkit-scrollbar-thumb {
+  background: #ccc; /* light gray thumb */
+  border-radius: 4px;
+}
+body.light-theme ::-webkit-scrollbar-thumb:hover {
+  background: #ff7b54; /* peach-pink accent */
+}
+
+/* Animation Classes (same structure, lighter feel) */
+body.light-theme .animate-on-scroll {
+    opacity: 0;
+    will-change: opacity, transform;
+}
+body.light-theme .fade-in-up {
+    transform: translateY(30px);
+}
+body.light-theme .fade-in-left {
+    transform: translateX(-30px);
+}
+body.light-theme .fade-in-right {
+    transform: translateX(30px);
+}
+body.light-theme .is-visible {
+    opacity: 1;
+    transform: translate(0, 0);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+/* Utility for immediate animations (Hero section) */
+@keyframes fadeInUpLight {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+body.light-theme .animate-fade-in-up {
+    animation: fadeInUpLight 0.8s ease-out forwards;
+}
+
+/* Custom Cursor (Light Theme) */
+body.light-theme .custom-cursor {
+    width: 8px;
+    height: 8px;
+    background-color: #ff7b54; /* peach-pink accent */
+    border-radius: 50%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: width 0.2s, height 0.2s;
+}
+
+body.light-theme .custom-cursor-follower {
+    width: 30px;
+    height: 30px;
+    border: 2px solid rgba(255, 215, 0, 0.5); /* gold highlight */
+    border-radius: 50%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s ease-out, width 0.2s, height 0.2s, background-color 0.2s;
+}
+
+/* Hide default cursor only on devices that support hover */
+@media (hover: hover) and (pointer: fine) {
+    body.light-theme {
+        cursor: none;
+    }
+    body.light-theme a,
+    body.light-theme button,
+    body.light-theme input,
+    body.light-theme textarea,
+    body.light-theme iframe {
+        cursor: none;
+    }
+    /* Cursor hover effect */
+    body.light-theme .cursor-hover .custom-cursor {
+        width: 12px;
+        height: 12px;
+    }
+    body.light-theme .cursor-hover .custom-cursor-follower {
+        width: 40px;
+        height: 40px;
+        background-color: rgba(255, 215, 0, 0.1); /* gold glow */
+        border-color: rgba(255, 215, 0, 0.8);
+    }
+}
