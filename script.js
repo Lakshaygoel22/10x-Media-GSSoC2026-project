@@ -1,4 +1,48 @@
 document.addEventListener('DOMContentLoaded', () => {
+
+    // Theme Toggle Script - adds button to top right corner on all pages
+  // Create the button
+  const toggleBtn = document.createElement("button");
+  toggleBtn.id = "theme-toggle-btn";
+  toggleBtn.textContent = "🌞"; // default text
+  toggleBtn.style.position = "fixed";
+  toggleBtn.style.top = "10px";
+  toggleBtn.style.marginTop = "25px";
+  toggleBtn.style.right = "10px";
+  toggleBtn.style.padding = "8px 12px";
+  toggleBtn.style.border = "none";
+  toggleBtn.style.borderRadius = "4px";
+  toggleBtn.style.cursor = "pointer";
+  toggleBtn.style.zIndex = "9999";
+  toggleBtn.style.background = "#f0f0f0";
+  toggleBtn.style.color = "#333";
+  toggleBtn.style.borderRadius = "50px";
+  toggleBtn.style.boxShadow = "0 2px 6px rgba(0,0,0,0.2)";
+
+  // Append to body
+  document.body.appendChild(toggleBtn);
+
+  // Load saved preference
+  const body = document.body;
+  if (localStorage.getItem("theme") === "light") {
+    body.classList.add("light-theme");
+    toggleBtn.textContent = "🌙 ";
+  }
+
+  // Toggle logic
+  toggleBtn.addEventListener("click", () => {
+    body.classList.toggle("light-theme");
+
+    if (body.classList.contains("light-theme")) {
+      localStorage.setItem("theme", "light");
+      toggleBtn.textContent = "🌙 ";
+    } else {
+      localStorage.setItem("theme", "dark");
+      toggleBtn.textContent = "🌞";
+    }
+  });
+
+
     // Initialize Lucide Icons
     lucide.createIcons();
 
